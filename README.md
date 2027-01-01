@@ -1,4 +1,4 @@
-<a href="https://sagnikbasu.in"><img src="assets/scene.svg" width="100%" alt="Sagnik Basu's desk in Noida, with pictures on the wall drawn from his projects' data"></a>
+<a href="https://sagnikbasu.in"><img src="https://noida-room-ten.vercel.app/api/room" width="100%" alt="Sagnik Basu's desk in Noida, with pictures on the wall drawn from his projects' data"></a>
 
 ![In this room: the window shows Noida's sky and weather, the clock its time, the calendar its air quality, the big screen my latest commits, the lights which repos changed today and this week, and the pictures are drawn from my projects' data](assets/guide.svg)
 
