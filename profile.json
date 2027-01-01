@@ -1,0 +1,112 @@
+{
+  "login": "HalcyonVector",
+  "name": "Sagnik Basu",
+  "place": {
+    "label": "Noida",
+    "latitude": 28.57,
+    "longitude": 77.33,
+    "utc_offset_hours": 5.5
+  },
+  "extra_repos": [
+    "Deducinnamoroll/Grid-Sentinel"
+  ],
+  "routine_commits": [
+    "daily data pull",
+    "add raw psp",
+    "update data",
+    "refresh profile",
+    "auto-update"
+  ],
+  "projects": [
+    {
+      "id": "grid-sentinel",
+      "title": "Grid-Sentinel",
+      "text": [
+        "Forecasts demand and flags stress",
+        "on India's national power grid."
+      ]
+    },
+    {
+      "id": "spoofed-skies",
+      "title": "Spoofed Skies",
+      "text": [
+        "Where GPS lies to aircraft around",
+        "India, and how often."
+      ]
+    },
+    {
+      "id": "triageguard",
+      "title": "TriageGuard",
+      "text": [
+        "Pulls malware, ciphers and lost",
+        "keys out of memory dumps."
+      ]
+    },
+    {
+      "id": "loglens",
+      "title": "LogLens",
+      "text": [
+        "What log anomaly detectors score",
+        "once the test stops leaking."
+      ]
+    }
+  ],
+  "about": {
+    "lines": [
+      "I work with public data most people never open: power grids,",
+      "flight signals, air monitors and city buses. I build the pipeline,",
+      "train the models and test the claim."
+    ],
+    "detail": "Noida, India. Computer and Communication Engineering, MIT Manipal"
+  },
+  "links": [
+    {
+      "id": "site",
+      "label": "sagnikbasu.in"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn"
+    },
+    {
+      "id": "kaggle",
+      "label": "Kaggle"
+    },
+    {
+      "id": "projects",
+      "label": "All projects"
+    }
+  ],
+  "guide": [
+    {
+      "icon": "window",
+      "title": "The window",
+      "text": "Noida's sky and weather"
+    },
+    {
+      "icon": "clock",
+      "title": "The clock",
+      "text": "Noida time"
+    },
+    {
+      "icon": "calendar",
+      "title": "The calendar",
+      "text": "Noida's air quality today"
+    },
+    {
+      "icon": "screen",
+      "title": "The big screen",
+      "text": "My latest commits"
+    },
+    {
+      "icon": "lights",
+      "title": "The lights",
+      "text": "Repos, orange = new today"
+    },
+    {
+      "icon": "picture",
+      "title": "The pictures",
+      "text": "Drawn from my projects' data"
+    }
+  ]
+}
