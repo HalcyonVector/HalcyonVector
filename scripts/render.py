@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from cards import draw_project
-from panels import draw_about, draw_activity, draw_guide, draw_link, draw_section_title, draw_stats
+from panels import draw_about, draw_activity, draw_guide, draw_link, draw_section_title
 from scene import draw_scene
 from sun import sky_at, sky_schedule
 
@@ -28,9 +28,8 @@ def main():
         **{f"scene-{name}": svg for name, svg in skies.items()},
         "guide": draw_guide(config["guide"]),
         "about": draw_about(config),
-        "stats": draw_stats(snapshot),
         "title-projects": draw_section_title("Projects"),
-        "activity": draw_activity(snapshot["days"]),
+        "activity": draw_activity(snapshot),
     }
     links = config["links"]
     for index, link in enumerate(links):

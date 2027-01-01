@@ -1,4 +1,4 @@
-"""Full-width panels: introduction, numbers, activity and links."""
+"""Full-width panels: introduction, activity and links."""
 
 import base64
 from datetime import date
@@ -14,7 +14,7 @@ WIDTH = 880
 MARGIN = 36
 COLUMN = 202
 WEEKS_SHOWN = 31
-GROUND = 262
+GROUND = 206
 AVATAR = Path(__file__).resolve().parent.parent / "data" / "avatar.jpg"
 MUTED = "#b79f8d"
 
@@ -50,9 +50,11 @@ def current_streak(days):
 
 
 def _weekly_totals(days):
+    """Contributions in each full week, counting back from today."""
     first = len(days) % 7
-    weeks = [days[start : start + 7] for start in range(first, len(days), 7)]
-    return weeks, [sum(day["count"] for day in week) for week in weeks]
+    return [
+        sum(day["count"] for day in days[start : start + 7]) for start in range(first, len(days), 7)
+    ]
 
 
 def _heading(y, text):
@@ -79,13 +81,13 @@ def _avatar(x, y, size):
 def draw_about(config):
     """Name and a short introduction beside my profile picture."""
     about = config["about"]
-    parts = [_heading(50, "About"), draw_text(MARGIN, 92, config["name"], 32, CREAM, "display")]
+    parts = [_heading(42, "About"), draw_text(MARGIN, 80, config["name"], 29, CREAM, "display")]
     for index, line in enumerate(about["lines"]):
-        parts.append(draw_text(MARGIN, 126 + index * 26, line, 18, BODY))
-    bottom = 126 + len(about["lines"]) * 26
-    parts.append(draw_text(MARGIN, bottom + 10, about["detail"], 15.5, MUTED))
-    parts.append(_avatar(WIDTH - MARGIN - 160, 42, 160))
-    return _panel(bottom + 40, f"About {config['name']}", "\n".join(parts))
+        parts.append(draw_text(MARGIN, 110 + index * 24, line, 17, BODY))
+    bottom = 110 + len(about["lines"]) * 24
+    parts.append(draw_text(MARGIN, bottom + 4, about["detail"], 15, MUTED))
+    parts.append(_avatar(WIDTH - MARGIN - 148, 30, 148))
+    return _panel(bottom + 28, f"About {config['name']}", "\n".join(parts))
 
 
 def draw_section_title(text):
@@ -99,24 +101,6 @@ def draw_section_title(text):
         + rect(line_x, 25, WIDTH - line_x, 2, BORDER, 1)
         + "\n</svg>\n"
     )
-
-
-def draw_stats(snapshot):
-    """Four numbers in a row."""
-    days = snapshot["days"]
-    stats = [
-        (f"{snapshot['contributions']:,}", "contributions in a year"),
-        (str(len(snapshot["repos"])), "public projects"),
-        (str(sum(1 for day in days if day["count"])), "active days"),
-        (str(max(_weekly_totals(days)[1])), "in the best week"),
-    ]
-    parts = []
-    for index, (number, label) in enumerate(stats):
-        x = MARGIN + index * COLUMN
-        parts.append(draw_text(x, 56, number, 36, TEAL, "display"))
-        parts.append(draw_text(x, 82, label, 15.5, BODY))
-    title = ", ".join(f"{number} {label}" for number, label in stats)
-    return _panel(106, title, "\n".join(parts))
 
 
 def _ridge(values, peak, tall):
@@ -159,36 +143,36 @@ def _month_labels(days, shown):
         total = f"{totals[month]:,}"
         x = min(max(center, 50), WIDTH - 50)
         number_x = x - text_width(total, 21, "display") / 2
-        parts.append(draw_text(number_x, GROUND + 38, total, 21, CREAM, "display"))
+        parts.append(draw_text(number_x, GROUND + 30, total, 20, CREAM, "display"))
         name_x = x - text_width(name, 14.5) / 2
-        parts.append(draw_text(name_x, GROUND + 58, name, 14.5, "#f0cdb6"))
+        parts.append(draw_text(name_x, GROUND + 48, name, 14, "#f0cdb6"))
     return parts
 
 
-def draw_activity(days):
+def draw_activity(snapshot):
     """The last 31 weeks as a mountain ridge over a river at dusk."""
-    _, totals = _weekly_totals(days)
-    totals = totals[-WEEKS_SHOWN:]
+    days = snapshot["days"]
+    totals = _weekly_totals(days)[-WEEKS_SHOWN:]
     shown = days[-len(totals) * 7 :]
     smooth = [
         sum(totals[max(index - 2, 0) : index + 3]) / len(totals[max(index - 2, 0) : index + 3])
         for index in range(len(totals))
     ]
     peak = max(totals) or 1
-    far = _ridge(smooth, peak, 150)
-    near = _ridge(totals, peak, 138)
+    far = _ridge(smooth, peak, 108)
+    near = _ridge(totals, peak, 100)
     close = f"V{GROUND}H0z"
     numbers = [
+        (f"{snapshot['contributions']:,}", "contributions in a year"),
         (f"{current_streak(days)} days", "current streak"),
         (f"{longest_streak(days)} days", "best streak"),
-        (str(max(day["count"] for day in days)), "on the busiest day"),
     ]
     stats = []
     for index, (number, label) in enumerate(numbers):
         x = MARGIN + (index + 1) * COLUMN
-        stats.append(draw_text(x, 50, number, 24, CREAM, "display"))
-        stats.append(draw_text(x, 71, label, 14.5, MUTED))
-    height = GROUND + 76
+        stats.append(draw_text(x, 48, number, 23, CREAM, "display"))
+        stats.append(draw_text(x, 68, label, 14.5, MUTED))
+    height = GROUND + 62
     hills = (
         f'<path d="{far}{close}" fill="#7d3f5c"/><path d="{near}{close}" fill="url(#hill)"/>'
         f'<path d="{near}" fill="none" stroke="#ffc07a" stroke-width="2"/>'
@@ -199,8 +183,8 @@ def draw_activity(days):
         gradient("river", ("#8f4f5d", "#3d2638")),
         gradient("hill", ("#4a2744", "#241626")),
         f'<clipPath id="card">{rect(1, 1, WIDTH - 2, height - 2, "#000", 13)}</clipPath>',
-        f'<g clip-path="url(#card)">{rect(0, 90, WIDTH, GROUND - 90, "url(#dusk)")}',
-        f'<circle cx="330" cy="{GROUND - 44}" r="28" fill="#ffd58c"/>',
+        f'<g clip-path="url(#card)">{rect(0, 76, WIDTH, GROUND - 76, "url(#dusk)")}',
+        f'<circle cx="330" cy="{GROUND - 34}" r="22" fill="#ffd58c"/>',
         hills,
         rect(0, GROUND, WIDTH, height - GROUND, "url(#river)"),
         f'<g opacity=".3" {mirror}>{hills}</g>',
@@ -225,21 +209,22 @@ GUIDE_ICONS = {
 
 
 def draw_guide(items):
-    """A key to the room: what each object shows, in two rows of three."""
+    """A one-line key to the room: an icon and a few words for each object."""
     parts = []
-    column = (WIDTH - MARGIN * 2) / 3
-    for index, item in enumerate(items):
-        x = MARGIN + index % 3 * column
-        y = 30 + index // 3 * 66
+    icon_width = 30
+    widths = [icon_width + text_width(item["text"], 15.5) for item in items]
+    gap = (WIDTH - MARGIN * 2 - sum(widths)) / (len(items) - 1)
+    x = MARGIN
+    for item, width in zip(items, widths, strict=True):
         parts.append(
-            f'<g transform="translate({x:.1f} {y}) scale(1.4)" fill="none" stroke="{TEAL}" '
-            'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+            f'<g transform="translate({x:.1f} 18)" fill="none" stroke="{TEAL}" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
             f'<path d="{GUIDE_ICONS[item["icon"]]}"/></g>'
         )
-        parts.append(draw_text(x + 48, y + 14, item["title"], 17.5, CREAM, "display"))
-        parts.append(draw_text(x + 48, y + 35, item["text"], 16, BODY))
-    title = ". ".join(f"{item['title']}: {item['text']}" for item in items)
-    return _panel(160, title, "\n".join(parts))
+        parts.append(draw_text(x + icon_width, 35, item["text"], 15.5, BODY))
+        x += width + gap
+    title = ". ".join(f"{item['icon'].capitalize()}: {item['text']}" for item in items)
+    return _panel(60, title, "\n".join(parts))
 
 
 def draw_link(label, index, count):

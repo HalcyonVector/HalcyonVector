@@ -6,8 +6,6 @@
 
 ![About Sagnik Basu: I work with public data most people never open](assets/about.svg)
 
-![Contributions, public projects, active days and best week](assets/stats.svg)
-
 ![Projects](assets/title-projects.svg)
 
 <a href="https://github.com/Deducinnamoroll/Grid-Sentinel"><img src="assets/project-grid-sentinel.svg" width="50%" alt="Grid-Sentinel: demand forecasts and stress detection for India's power grid"></a><a href="https://github.com/HalcyonVector/Spoofed-Skies"><img src="assets/project-spoofed-skies.svg" width="50%" alt="Spoofed Skies: where GPS lies to aircraft around India"></a><a href="https://github.com/HalcyonVector/Triageguard"><img src="assets/project-triageguard.svg" width="50%" alt="TriageGuard: malware, ciphers and keys from memory dumps"></a><a href="https://github.com/HalcyonVector/LogLens"><img src="assets/project-loglens.svg" width="50%" alt="LogLens: what log anomaly detectors score once the test stops leaking"></a>

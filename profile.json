@@ -32,7 +32,8 @@
       "text": [
         "Where GPS lies to aircraft around",
         "India, and how often."
-      ]
+      ],
+      "view": "-88 4 632 181"
     },
     {
       "id": "triageguard",
@@ -80,33 +81,27 @@
   "guide": [
     {
       "icon": "window",
-      "title": "The window",
-      "text": "Noida's sky and weather"
+      "text": "Noida's sky"
     },
     {
       "icon": "clock",
-      "title": "The clock",
       "text": "Noida time"
     },
     {
       "icon": "calendar",
-      "title": "The calendar",
-      "text": "Noida's air quality today"
+      "text": "Noida's air"
     },
     {
       "icon": "screen",
-      "title": "The big screen",
-      "text": "My latest commits"
+      "text": "My commits"
     },
     {
       "icon": "lights",
-      "title": "The lights",
-      "text": "Repos, orange = new today"
+      "text": "My repos"
     },
     {
       "icon": "picture",
-      "title": "The pictures",
-      "text": "Drawn from my projects' data"
+      "text": "My data"
     }
   ]
 }
