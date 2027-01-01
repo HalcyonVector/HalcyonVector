@@ -5,7 +5,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from cards import BACKGROUND, BODY, BORDER
+from findings import BACKGROUND, BODY, BORDER, MUTED
 from lettering import draw_text, text_width
 from outdoors import gradient, rect
 from scene import CREAM, ORANGE, TEAL
@@ -16,7 +16,6 @@ COLUMN = 202
 WEEKS_SHOWN = 31
 GROUND = 206
 AVATAR = Path(__file__).resolve().parent.parent / "data" / "avatar.jpg"
-MUTED = "#b79f8d"
 
 
 def _panel(height, title, body):

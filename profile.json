@@ -17,38 +17,103 @@
     "refresh profile",
     "auto-update"
   ],
-  "projects": [
+  "findings": [
     {
-      "id": "grid-sentinel",
-      "title": "Grid-Sentinel",
+      "id": "spoofed-skies",
+      "number": "94%",
       "text": [
-        "Forecasts demand and flags stress",
-        "on India's national power grid."
+        "of tracked days show fake GPS positions on",
+        "India's western border, up from 48% in early 2024."
+      ],
+      "project": "Spoofed Skies",
+      "chart": "shares",
+      "values": [
+        [
+          "early 2024",
+          48
+        ],
+        [
+          "since 2025",
+          94
+        ]
       ]
     },
     {
-      "id": "spoofed-skies",
-      "title": "Spoofed Skies",
+      "id": "grid-sentinel",
+      "number": "24 of 24",
       "text": [
-        "Where GPS lies to aircraft around",
-        "India, and how often."
+        "hours a day, India's grid frequency jumps up",
+        "right on the hour, then falls back."
       ],
-      "view": "-88 4 632 181"
+      "project": "Grid-Sentinel",
+      "chart": "hours",
+      "values": [
+        43,
+        16,
+        29,
+        25,
+        37,
+        43,
+        63,
+        32,
+        60,
+        71,
+        36,
+        21,
+        41,
+        59,
+        40,
+        15,
+        20,
+        21,
+        64,
+        24,
+        33,
+        22,
+        69,
+        19
+      ]
     },
     {
-      "id": "triageguard",
-      "title": "TriageGuard",
+      "id": "one-clock",
+      "number": "134",
       "text": [
-        "Pulls malware, ciphers and lost",
-        "keys out of memory dumps."
+        "mornings a year, the sun is still down at 7 am",
+        "in Dwarka. In Kolkata, on the same clock: none."
+      ],
+      "project": "One Clock, Two Sunrises",
+      "chart": "sunrise",
+      "values": [
+        [
+          "Dwarka",
+          22.24,
+          68.97
+        ],
+        [
+          "Kolkata",
+          22.57,
+          88.36
+        ]
       ]
     },
     {
       "id": "loglens",
-      "title": "LogLens",
+      "number": "0.96 vs 0.87",
       "text": [
-        "What log anomaly detectors score",
-        "once the test stops leaking."
+        "PCA, a far simpler method, beat a neural",
+        "network at spotting faulty server logs."
+      ],
+      "project": "LogLens, F1 score",
+      "chart": "bars",
+      "values": [
+        [
+          "PCA",
+          0.964
+        ],
+        [
+          "LSTM",
+          0.87
+        ]
       ]
     }
   ],

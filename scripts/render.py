@@ -1,10 +1,10 @@
-"""Draw the scene, the panels and the project cards from data/snapshot.json into assets/."""
+"""Draw the scene, the panels and the finding tiles from data/snapshot.json into assets/."""
 
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from cards import draw_project
+from findings import draw_finding
 from panels import draw_about, draw_activity, draw_guide, draw_link, draw_section_title
 from scene import draw_scene
 from sun import sky_at, sky_schedule
@@ -28,14 +28,14 @@ def main():
         **{f"scene-{name}": svg for name, svg in skies.items()},
         "guide": draw_guide(config["guide"]),
         "about": draw_about(config),
-        "title-projects": draw_section_title("Projects"),
+        "title-findings": draw_section_title("What I found"),
         "activity": draw_activity(snapshot),
     }
     links = config["links"]
     for index, link in enumerate(links):
         panels[f"link-{link['id']}"] = draw_link(link["label"], index, len(links))
-    for index, project in enumerate(config["projects"]):
-        panels[f"project-{project['id']}"] = draw_project(project, is_right=index % 2 == 1)
+    for index, finding in enumerate(config["findings"]):
+        panels[f"finding-{finding['id']}"] = draw_finding(finding, is_right=index % 2 == 1)
 
     ASSETS.mkdir(exist_ok=True)
     for name, svg in panels.items():
