@@ -5,16 +5,20 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from findings import BACKGROUND, BODY, BORDER, MUTED
 from lettering import draw_text, text_width
 from outdoors import gradient, rect
 from scene import CREAM, ORANGE, TEAL
 
 WIDTH = 880
 MARGIN = 36
-COLUMN = 202
+COLUMN = 172
 WEEKS_SHOWN = 31
-GROUND = 206
+GROUND = 306
+TALLEST_TREE = 96
+BACKGROUND = "#33201a"
+BORDER = "#5a3b2e"
+BODY = "#e0d2c3"
+MUTED = "#b79f8d"
 AVATAR = Path(__file__).resolve().parent.parent / "data" / "avatar.jpg"
 
 
@@ -78,28 +82,23 @@ def _avatar(x, y, size):
 
 
 def draw_about(config):
-    """Name and a short introduction beside my profile picture."""
+    """Name, a short introduction and a few facts beside my profile picture."""
     about = config["about"]
-    parts = [_heading(42, "About"), draw_text(MARGIN, 80, config["name"], 29, CREAM, "display")]
+    size = 168
+    parts = [_heading(46, "About"), draw_text(MARGIN, 86, config["name"], 31, CREAM, "display")]
     for index, line in enumerate(about["lines"]):
-        parts.append(draw_text(MARGIN, 110 + index * 24, line, 17, BODY))
-    bottom = 110 + len(about["lines"]) * 24
-    parts.append(draw_text(MARGIN, bottom + 4, about["detail"], 15, MUTED))
-    parts.append(_avatar(WIDTH - MARGIN - 148, 30, 148))
-    return _panel(bottom + 28, f"About {config['name']}", "\n".join(parts))
+        parts.append(draw_text(MARGIN, 118 + index * 24, line, 17, BODY))
+    parts.append(_avatar(WIDTH - MARGIN - size, 34, size))
 
-
-def draw_section_title(text):
-    """A heading strip between panels, with a line running to the edge."""
-    line_x = 36 + text_width(text, 24, "display")
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} 48" '
-        f'width="{WIDTH}" height="48" role="img">\n<title>{escape(text)}</title>\n'
-        + rect(2, 15, 6, 20, ORANGE, 3)
-        + draw_text(20, 33, text, 24, ORANGE, "display")
-        + rect(line_x, 25, WIDTH - line_x, 2, BORDER, 1)
-        + "\n</svg>\n"
-    )
+    top = 118 + len(about["lines"]) * 24
+    parts.append(rect(MARGIN, top, WIDTH - MARGIN * 2, 1.5, BORDER))
+    column = (WIDTH - MARGIN * 2) / len(about["facts"])
+    for index, (label, *lines) in enumerate(about["facts"]):
+        x = MARGIN + index * column
+        parts.append(draw_text(x, top + 30, label, 15, TEAL, "display"))
+        for row, line in enumerate(lines):
+            parts.append(draw_text(x, top + 53 + row * 21, line, 16, BODY))
+    return _panel(top + 98, f"About {config['name']}", "\n".join(parts))
 
 
 def _ridge(values, peak, tall):
@@ -148,8 +147,58 @@ def _month_labels(days, shown):
     return parts
 
 
+def _pine(x, height, width):
+    """A pine standing on the river bank, as one path."""
+    half = width / 2
+    top, middle = GROUND - height, GROUND - height * 0.45
+    return (
+        f"M{x:.1f} {top:.1f}L{x + half * 0.7:.1f} {middle:.1f}H{x + half * 0.35:.1f}"
+        f"L{x + half:.1f} {GROUND}H{x - half:.1f}L{x - half * 0.35:.1f} {middle:.1f}"
+        f"H{x - half * 0.7:.1f}z"
+    )
+
+
+def _forest(shown):
+    """One pine per day, taller on busier days, with the busiest one lit and labelled."""
+    step = WIDTH / len(shown)
+    busiest = max(shown, key=lambda day: day["count"])
+    peak = busiest["count"] or 1
+    trees = []
+    for index, day in enumerate(shown):
+        if not day["count"]:
+            continue
+        x = (index + 0.5) * step
+        # The square root keeps quiet days visible next to very busy ones.
+        height = 5 + (day["count"] / peak) ** 0.5 * (TALLEST_TREE - 5)
+        trees.append((day, x, _pine(x, height, min(step * 2, 4 + height * 0.12))))
+    dark = "".join(path for day, _, path in trees if day is not busiest)
+    forest = f'<path d="{dark}" fill="#1a0f1c"/>'
+    label = ""
+    for day, x, path in trees:
+        if day is busiest:
+            forest += f'<path d="{path}" fill="#ffc07a"/>'
+            moment = date.fromisoformat(day["date"])
+            text = f"{peak} on {moment.day} {moment:%b}"
+            width = text_width(text, 14)
+            left = min(max(x - width / 2, 16), WIDTH - width - 16)
+            # Above the highest mountain, with a dotted line down to the tree.
+            label = (
+                f'<path d="M{x:.1f} 130V{GROUND - TALLEST_TREE - 5}" stroke="{CREAM}" '
+                'stroke-dasharray="2 4" opacity=".7"/>' + draw_text(left, 122, text, 14, CREAM)
+            )
+    return forest, label
+
+
+def _stars():
+    """A few fixed stars in the darker part of the sky."""
+    places = ((58, 104), (150, 128), (262, 98), (428, 122), (506, 96), (610, 132), (700, 102))
+    return "".join(
+        f'<circle cx="{x}" cy="{y}" r="1.3" fill="{CREAM}" opacity=".55"/>' for x, y in places
+    )
+
+
 def draw_activity(snapshot):
-    """The last 31 weeks as a mountain ridge over a river at dusk."""
+    """The last 31 weeks at dusk: weeks are mountains, days are pines along a river."""
     days = snapshot["days"]
     totals = _weekly_totals(days)[-WEEKS_SHOWN:]
     shown = days[-len(totals) * 7 :]
@@ -158,42 +207,49 @@ def draw_activity(snapshot):
         for index in range(len(totals))
     ]
     peak = max(totals) or 1
-    far = _ridge(smooth, peak, 108)
-    near = _ridge(totals, peak, 100)
+    far = _ridge(smooth, peak, 176)
+    near = _ridge(totals, peak, 158)
     close = f"V{GROUND}H0z"
     numbers = [
         (f"{snapshot['contributions']:,}", "contributions in a year"),
         (f"{current_streak(days)} days", "current streak"),
         (f"{longest_streak(days)} days", "best streak"),
+        (f"{sum(1 for day in days if day['count'])} days", "active in a year"),
     ]
     stats = []
     for index, (number, label) in enumerate(numbers):
         x = MARGIN + (index + 1) * COLUMN
         stats.append(draw_text(x, 48, number, 23, CREAM, "display"))
-        stats.append(draw_text(x, 68, label, 14.5, MUTED))
-    height = GROUND + 62
-    hills = (
-        f'<path d="{far}{close}" fill="#7d3f5c"/><path d="{near}{close}" fill="url(#hill)"/>'
-        f'<path d="{near}" fill="none" stroke="#ffc07a" stroke-width="2"/>'
+        stats.append(draw_text(x, 68, label, 14, MUTED))
+    height = GROUND + 92
+    forest, busiest_label = _forest(shown)
+    view = (
+        f'<path d="{far}{close}" fill="#8a4660"/><path d="{near}{close}" fill="url(#hill)"/>'
+        f'<path d="{near}" fill="none" stroke="#ffc07a" stroke-width="2"/>{forest}'
     )
     mirror = f'transform="translate(0 {GROUND * 1.3:.1f}) scale(1 -.3)"'
+    caption = "Each tree is a day, taller when I did more. The mountains are weeks."
+    caption_x = (WIDTH - text_width(caption, 14)) / 2
     parts = [
         gradient("dusk", (BACKGROUND, "#54304a", "#a8505c", "#ee9560")),
         gradient("river", ("#8f4f5d", "#3d2638")),
-        gradient("hill", ("#4a2744", "#241626")),
+        gradient("hill", ("#6b3558", "#3c2038")),
         f'<clipPath id="card">{rect(1, 1, WIDTH - 2, height - 2, "#000", 13)}</clipPath>',
         f'<g clip-path="url(#card)">{rect(0, 76, WIDTH, GROUND - 76, "url(#dusk)")}',
-        f'<circle cx="330" cy="{GROUND - 34}" r="22" fill="#ffd58c"/>',
-        hills,
+        _stars(),
+        f'<circle cx="330" cy="{GROUND - 62}" r="32" fill="#ffd58c"/>',
+        view,
         rect(0, GROUND, WIDTH, height - GROUND, "url(#river)"),
-        f'<g opacity=".3" {mirror}>{hills}</g>',
+        f'<g opacity=".3" {mirror}>{view}</g>',
         rect(0, GROUND, WIDTH, 1.5, "#ffc98f", 0, 'opacity=".55"'),
         "</g>",
+        busiest_label,
         _heading(50, "Activity"),
         *stats,
         *_month_labels(days, shown),
+        draw_text(caption_x, GROUND + 76, caption, 14, "#f0cdb6"),
     ]
-    return _panel(height, "Contributions per week, with monthly totals", "\n".join(parts))
+    return _panel(height, "Contributions per day and week, with monthly totals", "\n".join(parts))
 
 
 # Small line icons on a 24 by 24 grid for the guide under the room.

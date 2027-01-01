@@ -17,113 +17,30 @@
     "refresh profile",
     "auto-update"
   ],
-  "findings": [
-    {
-      "id": "spoofed-skies",
-      "number": "94%",
-      "text": [
-        "of tracked days show fake GPS positions on",
-        "India's western border, up from 48% in early 2024."
-      ],
-      "project": "Spoofed Skies",
-      "chart": "shares",
-      "values": [
-        [
-          "early 2024",
-          48
-        ],
-        [
-          "since 2025",
-          94
-        ]
-      ]
-    },
-    {
-      "id": "grid-sentinel",
-      "number": "24 of 24",
-      "text": [
-        "hours a day, India's grid frequency jumps up",
-        "right on the hour, then falls back."
-      ],
-      "project": "Grid-Sentinel",
-      "chart": "hours",
-      "values": [
-        43,
-        16,
-        29,
-        25,
-        37,
-        43,
-        63,
-        32,
-        60,
-        71,
-        36,
-        21,
-        41,
-        59,
-        40,
-        15,
-        20,
-        21,
-        64,
-        24,
-        33,
-        22,
-        69,
-        19
-      ]
-    },
-    {
-      "id": "one-clock",
-      "number": "134",
-      "text": [
-        "mornings a year, the sun is still down at 7 am",
-        "in Dwarka. In Kolkata, on the same clock: none."
-      ],
-      "project": "One Clock, Two Sunrises",
-      "chart": "sunrise",
-      "values": [
-        [
-          "Dwarka",
-          22.24,
-          68.97
-        ],
-        [
-          "Kolkata",
-          22.57,
-          88.36
-        ]
-      ]
-    },
-    {
-      "id": "loglens",
-      "number": "0.96 vs 0.87",
-      "text": [
-        "PCA, a far simpler method, beat a neural",
-        "network at spotting faulty server logs."
-      ],
-      "project": "LogLens, F1 score",
-      "chart": "bars",
-      "values": [
-        [
-          "PCA",
-          0.964
-        ],
-        [
-          "LSTM",
-          0.87
-        ]
-      ]
-    }
-  ],
   "about": {
     "lines": [
       "I work with public data most people never open: power grids,",
       "flight signals, air monitors and city buses. I build the pipeline,",
-      "train the models and test the claim."
+      "train the models and test the claim. When the data says no,",
+      "I publish that too."
     ],
-    "detail": "Noida, India. Computer and Communication Engineering, MIT Manipal"
+    "facts": [
+      [
+        "Focus",
+        "Data analysis, with",
+        "machine learning and security"
+      ],
+      [
+        "Studying",
+        "Computer and Communication",
+        "Engineering, MIT Manipal"
+      ],
+      [
+        "Away from data",
+        "Manchester United, Marvel",
+        "and landscape photography"
+      ]
+    ]
   },
   "links": [
     {
